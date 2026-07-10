@@ -1,15 +1,24 @@
 pipeline {
     agent any
 
-    tools {
-        sonarQubescanner 'SonarScanner'
+    environment {
+        scannerHome = tool 'SonarScanner'
     }
 
     stages {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube Local') {
-                    sh 'sonar-scanner'
+                    sh '''
+                        if [ -n "$CHANGE_ID" ]; then
+                            "$scannerHome/bin/sonar-scanner" \
+                              -Dsonar.pullrequest.key=$CHANGE_ID \
+                              -Dsonar.pullrequest.branch=$CHANGE_BRANCH \
+                              -Dsonar.pullrequest.base=$CHANGE_TARGET
+                        else
+                            "$scannerHome/bin/sonar-scanner" -Dsonar.branch.name=$BRANCH_NAME
+                        fi
+                    '''
                 }
             }
         }
