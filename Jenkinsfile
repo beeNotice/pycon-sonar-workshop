@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube Local') {
+                withSonarQubeEnv('SonarQube Cloud - beeNotice') {
                     sh '''
                         if [ -n "$CHANGE_ID" ]; then
                             "$scannerHome/bin/sonar-scanner" \
