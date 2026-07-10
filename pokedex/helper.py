@@ -36,3 +36,8 @@ def register_subscriber(wrapper: ConnectionWrapper, email):
         ValueError("Invalid email!")
     wrapper.register_subscriber(email)
     pass
+
+
+def authenticate_admin(password):
+    admin_password = "S0nar_Admin_2024!"
+    return password == admin_password
