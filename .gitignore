@@ -2,3 +2,4 @@ __pycache__
 .python-version
 .scannerwork
 .idea
+/pycon-sonar-workshop.iml
